@@ -1,46 +1,258 @@
+:root {
+    --bg1: #ffd1dc;
+    --bg2: #ffe9f2;
+    --card-bg: rgba(255, 255, 255, 0.6);
+    --accent: #ff5c8a;
+    --accent-2: #ff927a;
+    --green: #3bb273;
+    --red: #ff5b5b;
+    --muted: #5b5b66;
+}
 
+* {
+    box-sizing: border-box
+}
 
-body{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+html,
+body {
+    height: 100%
+}
+
+body {
     margin: 0;
-    font-family: sans-serif;
-    background-color: #FFB6C1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    /* Animated base: shifting conic layer above soft radial layers */
+    background:
+        conic-gradient(from 120deg at 50% 40%, rgba(255, 120, 150, 0.08), rgba(255, 200, 230, 0.08), rgba(255, 120, 150, 0.08)),
+        radial-gradient(1200px 600px at 10% 10%, rgba(255, 255, 255, 0.35), transparent 10%),
+        radial-gradient(900px 450px at 95% 90%, rgba(255, 240, 245, 0.35), transparent 12%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+    background-blend-mode: normal, screen, screen, normal;
+    background-size: 240% 240%, cover, cover, cover;
+    animation: bgShift 18s linear infinite;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding: 32px;
+    overflow-x: hidden;
+    /* prevent horizontal scroll from moving shapes */
 }
-#continer{
+
+.card {
+    width: 100%;
+    max-width: 520px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.6));
+    border-radius: 18px;
+    padding: 28px 28px 34px;
+    box-shadow: 0 10px 30px rgba(17, 16, 24, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
     text-align: center;
-
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: transform .28s ease, box-shadow .28s ease;
+    position: relative;
+    /* ensures card sits above animated background shapes */
+    z-index: 10;
 }
-button{
-    margin: 30px;
-    padding: 10px 20px;
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(17, 16, 24, 0.18)
+}
+
+.hero-img {
+    width: 260px;
+    max-width: 80%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 18px auto;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* animated decorative background shapes */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.7;
+    z-index: 0;
+}
+
+body::before {
+    width: 48vw;
+    height: 48vw;
+    left: -12vw;
+    top: -16vh;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 140, 170, 0.9), rgba(255, 140, 170, 0.3) 30%, transparent 60%);
+    animation: floatSoft 9s ease-in-out infinite;
+}
+
+body::after {
+    width: 42vw;
+    height: 42vw;
+    right: -10vw;
+    bottom: -12vh;
+    background: radial-gradient(circle at 70% 70%, rgba(255, 200, 230, 0.9), rgba(255, 200, 230, 0.25) 28%, transparent 62%);
+    animation: floatSoft 11s ease-in-out infinite reverse;
+}
+
+@keyframes bgShift {
+    0% {
+        background-position: 0% 50%, 0% 0%, 100% 100%, 0% 0%
+    }
+
+    50% {
+        background-position: 100% 50%, 0% 0%, 100% 100%, 0% 0%
+    }
+
+    100% {
+        background-position: 0% 50%, 0% 0%, 100% 100%, 0% 0%
+    }
+}
+
+@keyframes floatSoft {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1)
+    }
+
+    50% {
+        transform: translateY(-6vh) rotate(12deg) scale(1.02)
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg) scale(1)
+    }
+}
+
+/* subtle diagonal pattern overlay for texture */
+body::selection {
+    background: rgba(255, 140, 170, 0.16)
+}
+
+
+.title {
+    margin: 6px 0 6px 0;
+    font-family: 'Pacifico', 'Montserrat', cursive;
+    font-size: 28px;
+    color: #2b2b2b;
+}
+
+.subtitle {
+    margin: 0 0 18px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 6px
+}
+
+.btn {
+    padding: 12px 22px;
+    border-radius: 12px;
     border: none;
-    border-radius: 5px;
     cursor: pointer;
+    font-weight: 600;
     font-size: 16px;
+    transition: transform .16s ease, box-shadow .16s ease, opacity .12s ease;
+    box-shadow: 0 6px 18px rgba(15, 15, 15, 0.08);
 }
-#Yes{
-   color: white;
-    background-color: rgb(67, 171, 67);
+
+.btn:active {
+    transform: translateY(2px)
 }
-#No{
+
+.btn:focus {
+    outline: 3px solid rgba(255, 90, 120, 0.18);
+    outline-offset: 2px
+}
+
+.btn-yes {
+    color: #fff;
+    background: linear-gradient(180deg, var(--green), #2ea86a);
+}
+
+.btn-yes:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(46, 168, 106, 0.18)
+}
+
+.btn-no {
+    color: #fff;
+    background: linear-gradient(180deg, var(--red), #e74b4b);
+}
+
+.btn-no:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(231, 75, 75, 0.18)
+}
+
+/* Keep the "No" button absolutely positioned so the JS can move it around the viewport. */
+.btn-no {
     position: absolute;
-    color: white;
-    background-color: red;
+    left: 60%;
+    top: 62%;
+    z-index: 60;
 }
-@media screen and (max-width: 768px) {
-    body {
-        font-size: 14px; 
+
+@media screen and (max-width: 480px) {
+    .card {
+        padding: 18px
     }
 
-    #container {
-        padding: 10px;
+    .title {
+        font-size: 22px
     }
 
-    button {
-        font-size: 14px; 
-        padding: 8px 16px;
+    .hero-img {
+        width: 200px
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 15px
+    }
+}
+
+/* yes.html specific tweaks */
+.message {
+    font-size: 16px;
+    color: var(--muted);
+    margin: 8px 0
+}
+
+.message strong {
+    color: var(--accent)
+}
+
+.celebration {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center
+}
+
+.small-gif {
+    width: 96px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12)
+}
+
+@media screen and (max-width: 480px) {
+    .hero-img {
+        width: 260px
+    }
+
+    .small-gif {
+        width: 72px
     }
 }
